@@ -1,0 +1,23 @@
+Hallazgos y Conclusiones del Ejercicio
+
+Durante la ejecución de las pruebas automatizadas con Karate DSL hacia el API de Demoblaze, se identificaron los siguientes comportamientos:
+
+1. Crear un nuevo usuario en signup:
+   - Entrada: Petición POST a https://api.demoblaze.com/signup con un body JSON conteniendo "username" y "password" no existentes.
+   - Salida: El servidor responde con código de estado HTTP 200 (OK) y un cuerpo vacío indicando que la creación fue exitosa.
+
+2. Intentar crear un usuario ya existente:
+   - Entrada: Petición POST a https://api.demoblaze.com/signup con un username que ya fue registrado previamente.
+   - Salida: El servidor responde con código HTTP 200 (OK). El cuerpo de la respuesta contiene un mensaje de error explícito en formato JSON: {"errorMessage": "This user already exist."}.
+
+3. Usuario y password correcto en login:
+   - Entrada: Petición POST a https://api.demoblaze.com/login con credenciales válidas.
+   - Salida: Se recibe un código HTTP 200 y en el cuerpo de respuesta se retorna un token de autenticación (Ej. {"Auth_token": "dGVzdFVzZXI..."}) que confirma el inicio de sesión exitoso.
+
+4. Usuario y password incorrecto en login:
+   - Entrada: Petición POST a https://api.demoblaze.com/login con contraseña inválida.
+   - Salida: El servidor responde nuevamente con HTTP 200. El payload de respuesta incluye un mensaje de error: {"errorMessage": "Wrong password."}.
+
+Conclusiones:
+- El API de Demoblaze maneja la mayoría de sus errores a nivel de aplicación (Payload) devolviendo siempre HTTP 200 OK, incluso para fallos de validación o credenciales incorrectas.
+- Karate resultó ser una herramienta muy ágil para este tipo de pruebas, permitiendo una fácil lectura (Gherkin) y poderosas aserciones directas sobre los payloads de respuesta JSON.
